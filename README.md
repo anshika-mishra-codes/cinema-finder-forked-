@@ -1,3 +1,37 @@
+# Cinema Finder: bug fixes (Forage / Datacom job simulation)
+
+> Private backup of my work for the Datacom software engineering job simulation on Forage.
+> The project and its original code belong to Datacom. This repository is not for public distribution.
+
+## What I changed
+
+All changes are in `src/components/Map/MaplibreMap.jsx`.
+
+1. **Wrong `react-map-gl` import.** The project uses react-map-gl v8 with MapLibre, but the plain import expects the Mapbox library (`mapbox-gl`), which is not a dependency, so the app errored.
+   - Before: `import Map, { Marker, useMap } from 'react-map-gl';`
+   - After: `import Map, { Marker, useMap } from 'react-map-gl/maplibre';`
+
+2. **Swapped coordinates.** MapLibre expects `[longitude, latitude]`, but the map-navigation function passed `[lat, lng]`, so the map jumped to the wrong place.
+   - Before: `center: [lat, lng],`
+   - After: `center: [lng, lat],`
+
+With both fixes, the cinema location button in the list moves the map to the selected cinema.
+
+## Known issue / not done
+
+- The map-marker click interaction was also flagged as a bug. I have not investigated or fixed it.
+
+## What I learned
+
+- A package can ship several entry points, so the import path decides which library is used.
+- Different libraries order coordinates differently, so check each one's documentation.
+
+---
+
+# Original README
+
+(original content below)
+
 # Getting Started
 
 To be able to run this application locally you must have the following installed.
